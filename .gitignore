@@ -9,3 +9,33 @@ uploads/
 *.log
 .DS_Store
 Thumbs.db
+
+# Backup e redesign experimental
+backup_*/
+PLANO_REDESIGN_UI.md
+
+# Scripts temporários e fixes
+fix-*.cjs
+fix-*.js
+fix-*.py
+check-*.sh
+test-*.sh
+_add_*.cjs
+_add_*.b64
+_fix_*.cjs
+_fix_*.b64
+_gen_*.sh
+_gen_*.b64
+dev.bat
+start.bat
+
+# Componentes do redesign (não usados no visual original)
+src/components/Cursor.tsx
+src/components/SmoothScroll.tsx
+src/components/Hero/
+src/components/Nav/
+
+# Codex e toolkit
+.claude/
+.cto-toolkit/
+codex-test.txt
