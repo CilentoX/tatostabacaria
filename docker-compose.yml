@@ -45,12 +45,6 @@ services:
     restart: unless-stopped
     depends_on:
       - server
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.tatos-frontend.rule=Host(`tatostabacaria.shop`) || Host(`www.tatostabacaria.shop`)"
-      - "traefik.http.routers.tatos-frontend.entrypoints=websecure"
-      - "traefik.http.routers.tatos-frontend.tls=false"
-      - "traefik.http.services.tatos-frontend.loadbalancer.server.port=80"
 
 volumes:
   pgdata:
