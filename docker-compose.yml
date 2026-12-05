@@ -23,8 +23,6 @@ services:
       dockerfile: server/Dockerfile
     container_name: tatos-server
     restart: unless-stopped
-    env_file:
-      - ./server/.env
     depends_on:
       postgres:
         condition: service_healthy
