@@ -2,10 +2,12 @@ import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AuthProvider } from './contexts/AuthContext';
 import { Layout } from './components/Layout';
+import { usePageTitle } from './hooks/usePageTitle';
 import { Home, NotFound, Termos, Privacidade } from './pages';
 import { AdminLogin, AdminLayout, AdminDashboard, AdminProducts, AdminUsers, AdminSettings, AdminCustomers, AdminSales } from './pages/admin';
 
 function App() {
+ usePageTitle();
  return (
  <AuthProvider>
  <Routes>
