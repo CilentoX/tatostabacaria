@@ -16,6 +16,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - dokploy-network
 
   server:
     build:
@@ -47,6 +49,21 @@ services:
     restart: unless-stopped
     depends_on:
       - server
+    networks:
+      - dokploy-network
+
+  # Bridge do Cloudflare Tunnel: o ingress remoto do tunnel aponta para
+  # http://localhost:8082 no host; este container encaminha para o nginx
+  # do frontend, que roteia /api e /uploads para o backend.
+  tunnel-bridge:
+    image: alpine/socat:latest
+    container_name: tatos-http-bridge
+    restart: unless-stopped
+    command: TCP-LISTEN:8082,fork,reuseaddr TCP:tatos-frontend:80
+    ports:
+      - "8082:8082"
+    depends_on:
+      - frontend
     networks:
       - dokploy-network
 
