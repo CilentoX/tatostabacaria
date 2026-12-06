@@ -36,6 +36,8 @@ services:
       HOST: 0.0.0.0
     volumes:
       - uploads:/app/uploads
+    networks:
+      - dokploy-network
 
   frontend:
     build:
@@ -45,7 +47,13 @@ services:
     restart: unless-stopped
     depends_on:
       - server
+    networks:
+      - dokploy-network
 
 volumes:
   pgdata:
   uploads:
+
+networks:
+  dokploy-network:
+    external: true
