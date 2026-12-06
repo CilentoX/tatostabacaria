@@ -3,7 +3,6 @@ version: "3.8"
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: tatos-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: tatos
@@ -23,7 +22,6 @@ services:
     build:
       context: .
       dockerfile: server/Dockerfile
-    container_name: tatos-server
     restart: unless-stopped
     depends_on:
       postgres:
@@ -45,7 +43,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.frontend
-    container_name: tatos-frontend
     restart: unless-stopped
     depends_on:
       - server
@@ -57,7 +54,6 @@ services:
   # do frontend, que roteia /api e /uploads para o backend.
   tunnel-bridge:
     image: alpine/socat:latest
-    container_name: tatos-http-bridge
     restart: unless-stopped
     command: TCP-LISTEN:8082,fork,reuseaddr TCP:tatos-frontend:80
     ports:

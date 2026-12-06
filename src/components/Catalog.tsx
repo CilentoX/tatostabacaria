@@ -144,7 +144,7 @@ export function Catalog() {
  <div key={product.id} className="group relative rounded-xl overflow-hidden bg-card border border-border/30 card-luxury">
  <div className="aspect-[4/5] overflow-hidden bg-secondary relative">
  {product.type === 'image' ? (
- <img src={getAssetUrl(product.src)} alt={product.name} loading="lazy" className="w-full h-full object-cover img-reveal" />
+ <img src={getAssetUrl(product.src)} alt={product.name} loading="lazy" decoding="async" className="w-full h-full object-cover img-reveal" />
  ) : (
  <>
  <video src={getAssetUrl(product.src)} autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
