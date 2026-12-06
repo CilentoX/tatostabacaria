@@ -5,9 +5,10 @@ export function InstagramBubble() {
  const instagramUrl = settings.instagram_url || 'https://ig.me/m/tato.tabacaria_';
 
  // Converter URL do perfil para link direto de DM se necessário
+ // (remover "www." para gerar https://ig.me/m/... valido)
  const dmUrl = instagramUrl.includes('instagram.com/') && !instagramUrl.includes('ig.me')
- ? instagramUrl.replace('instagram.com/', 'ig.me/m/')
- : instagramUrl;
+ ? instagramUrl.replace('www.instagram.com/', 'ig.me/m/').replace('instagram.com/', 'ig.me/m/')
+ : instagramUrl.replace('https://www.ig.me/', 'https://ig.me/');
 
  return (
  <a
